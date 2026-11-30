@@ -19,10 +19,10 @@ import io.jsonwebtoken.security.Keys;
 @Service 
 public class JwtService {
 
-    @Value("{jwt.secret}")
+    @Value("${jwt.secret}")
     private String claveSecreta;
 
-    @Value("{jwt.expiration:86400000}")
+    @Value("${jwt.expiration:86400000}")
     private long jwtExpiration;
 
     public String generarToken(Usuario usuario){
