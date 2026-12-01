@@ -1,0 +1,32 @@
+server:
+  port: ${SERVER_PORT:8084}
+
+
+
+
+
+
+
+spring:
+  application:
+    name: service-contacto
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/bd_contacto}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+jwt:
+  # Debe coincidir con la clave usada por service-autenticacion y service_catalogo.
+  secret: ${JWT_SECRET:UkVUUk9HQU1JTkdfSEFRWU5fU0VDUkVUX0tFWV8yMDI2aPQ5}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
