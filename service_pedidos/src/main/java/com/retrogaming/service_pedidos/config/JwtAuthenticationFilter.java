@@ -3,6 +3,7 @@ package com.retrogaming.service_pedidos.config;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -38,7 +39,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
             String token = authHeader.substring(7).trim();
             try {
-                SecretKey key = Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
+                byte[] keyBytes = Decoders.BASE64.decode(jwtSecret);
+                SecretKey key = Keys.hmacShaKeyFor(keyBytes);
                 Claims claims = Jwts.parser()
                         .verifyWith(key)
                         .build()

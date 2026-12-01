@@ -18,3 +18,7 @@ spring:
 
 jwt:
   secret: UkVUUk9HQU1JTkdfSEFRWU5fU0VDUkVUX0tFWV8yMDI2aPQ5
+
+catalogo:
+  service:
+    url: http://localhost:8082

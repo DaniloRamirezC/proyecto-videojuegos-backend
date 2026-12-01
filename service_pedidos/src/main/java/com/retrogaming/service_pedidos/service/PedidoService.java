@@ -4,12 +4,17 @@ import com.retrogaming.service_pedidos.dto.*;
 import com.retrogaming.service_pedidos.entities.DetallePedido;
 import com.retrogaming.service_pedidos.entities.Pedido;
 import com.retrogaming.service_pedidos.repository.PedidoRepository;
+
+import jakarta.servlet.http.HttpServletRequest;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
@@ -67,6 +72,11 @@ public class PedidoService {
         pedido.setTotal(subtotalCalculado);
 
         Pedido guardado = pedidoRepository.save(pedido);
+
+        for (DetallePedidoRequestDTO item : request.getDetalles()) {
+            descontarStockVideojuego(item.getVideojuegoId(), item.getCantidad());
+        }
+
         return toResponseDTO(guardado);
     }
 
@@ -116,7 +126,7 @@ public class PedidoService {
     private int agregarDetallesYCalcularSubtotal(Pedido pedido, List<DetallePedidoRequestDTO> detallesDTO) {
         int subtotal = 0;
         for (DetallePedidoRequestDTO item : detallesDTO) {
-            int precioUnitario = obtenerPrecioVideojuego(item.getVideojuegoId());
+            int precioUnitario = obtenerPrecioVideojuego(item.getVideojuegoId(), item.getCantidad());
             subtotal += precioUnitario * item.getCantidad();
 
             DetallePedido detalle = new DetallePedido();
@@ -128,14 +138,29 @@ public class PedidoService {
     }
 
     @SuppressWarnings("unchecked")
-    private int obtenerPrecioVideojuego(Long videojuegoId) {
+    private int obtenerPrecioVideojuego(Long videojuegoId, int cantidad) {
         try {
             Map<String, Object> response = restClient.get()
                     .uri("/api/videojuegos/{id}", videojuegoId)
                     .retrieve()
                     .body(Map.class);
 
-            if (response != null && response.get("precio") instanceof Number num) {
+           if (response == null) {
+                throw new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Videojuego no encontrado con ID: " + videojuegoId
+                );
+            }
+            int stockDisponible = (response.get("stock") instanceof Number s) ? s.intValue() : 0;
+            if (stockDisponible < cantidad) {
+                String nombre = String.valueOf(response.getOrDefault("nombreVideojuego", "ID " + videojuegoId));
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Stock insuficiente para " + nombre + " (disponible: " + stockDisponible + ")"
+                );
+            }
+
+            if (response.get("precio") instanceof Number num) {
                 return num.intValue();
             }
             return 0;
@@ -156,6 +181,39 @@ public class PedidoService {
                     "No se pudo consultar el videojuego " + videojuegoId + " en servicio-catalogo"
             );
         }
+    }
+
+    private void descontarStockVideojuego(Long videojuegoId, int cantidad) {
+        String authHeader = obtenerAuthorizationHeader();
+        try {
+            var requestSpec = restClient.patch()
+                    .uri("/api/videojuegos/{id}/descontar-stock?cantidad={cantidad}", videojuegoId, cantidad);
+
+            if (authHeader != null && !authHeader.isBlank()) {
+                requestSpec = requestSpec.header("Authorization", authHeader);
+            }
+
+            requestSpec.retrieve().toBodilessEntity();
+        } catch (RestClientResponseException ex) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_GATEWAY,
+                    "No se pudo descontar el stock del videojuego " + videojuegoId + " (" + ex.getStatusCode().value() + ")"
+            );
+        } catch (Exception ex) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_GATEWAY,
+                    "Error de conexión al descontar stock en servicio-catalogo"
+            );
+        }
+    }
+
+    private String obtenerAuthorizationHeader() {
+        ServletRequestAttributes attrs = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
+        if (attrs != null) {
+            HttpServletRequest currentRequest = attrs.getRequest();
+            return currentRequest.getHeader("Authorization");
+        }
+        return null;
     }
 
     private String normalizarEstado(String estado) {
