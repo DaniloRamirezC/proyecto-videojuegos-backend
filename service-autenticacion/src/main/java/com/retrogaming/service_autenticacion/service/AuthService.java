@@ -45,9 +45,14 @@ public class AuthService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El RUT ya está registrado");
         }
 
-        String nombreRol = (request.getRol()!=null && request.getRol().isBlank())
-                        ? request.getRol().toUpperCase()
-                        : "CLIENTE";
+        String nombreRol;
+        if (request.getEmail() != null && request.getEmail().trim().toLowerCase().endsWith("@retrogaming.cl")) {
+            nombreRol = "ADMIN";
+        } else if (request.getRol() != null && !request.getRol().isBlank()) {
+            nombreRol = request.getRol().trim().toUpperCase();
+        } else {
+            nombreRol = "CLIENTE";
+        }
         Rol rolAsignado = rolRepository.findByNombre(nombreRol)
             .orElseGet(() -> rolRepository.save(Rol.builder().nombre(nombreRol).build()));
 

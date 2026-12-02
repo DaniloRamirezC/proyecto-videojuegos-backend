@@ -9,6 +9,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -40,24 +41,28 @@ public class VideojuegoController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Crear un nuevo videojuego")
     public ResponseEntity<VideojuegoResponseDTO> crear(@Valid @RequestBody VideojuegoRequestDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(videojuegoService.crear(dto));
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Actualizar un videojuego")
     public ResponseEntity<VideojuegoResponseDTO> actualizar(@PathVariable Long id, @Valid @RequestBody VideojuegoRequestDTO dto) {
         return ResponseEntity.ok(videojuegoService.actualizar(id, dto));
     }
 
     @PatchMapping("/{id}/descontar-stock")
+    @PreAuthorize("isAuthenticated()")
     @Operation(summary = "Descontar stock de un videojuego")
     public ResponseEntity<VideojuegoResponseDTO> descontarStock(@PathVariable Long id, @RequestParam Integer cantidad) {
         return ResponseEntity.ok(videojuegoService.descontarStock(id, cantidad));
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Eliminar un videojuego")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         videojuegoService.eliminar(id);
