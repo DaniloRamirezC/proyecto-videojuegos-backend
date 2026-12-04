@@ -20,12 +20,28 @@ public class PedidoRequestDTO {
     @Valid
     private List<DetallePedidoRequestDTO> detalles;
 
-    public Long getUsuarioId() { return usuarioId; }
-    public void setUsuarioId(Long usuarioId) { this.usuarioId = usuarioId; }
-    public String getDireccionEnvio() { return direccionEnvio; }
-    public void setDireccionEnvio(String direccionEnvio) { this.direccionEnvio = direccionEnvio; }
-    public String getEstado() { return estado; }
-    public void setEstado(String estado) { this.estado = estado; }
-    public List<DetallePedidoRequestDTO> getDetalles() { return detalles; }
-    public void setDetalles(List<DetallePedidoRequestDTO> detalles) { this.detalles = detalles; }
+    public Long getUsuarioId() { 
+        return usuarioId; 
+    }
+    public void setUsuarioId(Long usuarioId) { 
+        this.usuarioId = usuarioId; 
+    }
+    public String getDireccionEnvio() { 
+        return direccionEnvio; 
+    }
+    public void setDireccionEnvio(String direccionEnvio) { 
+        this.direccionEnvio = direccionEnvio; 
+    }
+    public String getEstado() { 
+        return estado; 
+    }
+    public void setEstado(String estado) { 
+        this.estado = estado; 
+    }
+    public List<DetallePedidoRequestDTO> getDetalles() { 
+        return detalles; 
+    }
+    public void setDetalles(List<DetallePedidoRequestDTO> detalles) { 
+        this.detalles = detalles; 
+    }
 }

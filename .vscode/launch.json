@@ -1,0 +1,44 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-ServiceAutenticacionApplication<service-autenticacion>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.retrogaming.service_autenticacion.ServiceAutenticacionApplication",
+            "projectName": "service-autenticacion",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-ServiceCatalogoApplication<service_catalogo>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.retrogaming.service_catalogo.ServiceCatalogoApplication",
+            "projectName": "service_catalogo",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-ServiceContactoApplication<service_contacto>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.retrogaming.service_contacto.ServiceContactoApplication",
+            "projectName": "service_contacto",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-ServicePedidosApplication<service_pedidos>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.retrogaming.service_pedidos.ServicePedidosApplication",
+            "projectName": "service_pedidos",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

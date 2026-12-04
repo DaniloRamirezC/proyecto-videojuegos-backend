@@ -21,12 +21,28 @@ public class DetallePedido {
     @Column(name = "cantidad", nullable = false)
     private Integer cantidad;
 
-    public Long getIdDetalle() { return idDetalle; }
-    public void setIdDetalle(Long idDetalle) { this.idDetalle = idDetalle; }
-    public Pedido getPedido() { return pedido; }
-    public void setPedido(Pedido pedido) { this.pedido = pedido; }
-    public Long getVideojuegoId() { return videojuegoId; }
-    public void setVideojuegoId(Long videojuegoId) { this.videojuegoId = videojuegoId; }
-    public Integer getCantidad() { return cantidad; }
-    public void setCantidad(Integer cantidad) { this.cantidad = cantidad; }
+    public Long getIdDetalle() { 
+        return idDetalle; 
+    }
+    public void setIdDetalle(Long idDetalle) { 
+        this.idDetalle = idDetalle; 
+    }
+    public Pedido getPedido() { 
+        return pedido; 
+    }
+    public void setPedido(Pedido pedido) { 
+        this.pedido = pedido; 
+    }
+    public Long getVideojuegoId() { 
+        return videojuegoId; 
+    }
+    public void setVideojuegoId(Long videojuegoId) { 
+        this.videojuegoId = videojuegoId; 
+    }
+    public Integer getCantidad() { 
+        return cantidad; 
+    }
+    public void setCantidad(Integer cantidad) { 
+        this.cantidad = cantidad; 
+    }
 }
